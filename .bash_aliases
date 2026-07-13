@@ -16,7 +16,7 @@ function activate() {
 
   DIR=$(get_venv_dir "$1")
   source "$DIR/bin/activate" ;
-  PS1=$VENV_PS1
+  PS1=$VENV_PS1  # <-- defined in .bash_prompt
 }
 
 function venv() {
@@ -87,4 +87,7 @@ alias gp='git pull; git push'
 alias open='xdg-open'
 
 # Copy stdout to the clipboard, excluding any trailing newlines
-alias clip="perl -pe 'chomp if eof' | xclip -sel clip"
+alias "clip=xclip -selection clipboard"
+
+# Getting VS Code to use HDPI settings; seems to be unnecessary after Ubuntu 26.04
+# alias "code=/usr/bin/code --enable-features=UseOzonePlatform --ozone-platform=x11"

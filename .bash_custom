@@ -1,21 +1,12 @@
-export PATH=$PATH:$HOME/.local/bin:$HOME/.rvm/bin #:$HOME/.rbenv/bin
+# Use Wayland by default for Electron apps
+# https://www.electronjs.org/docs/latest/api/environment-variables#electron_ozone_platform_hint-linux
+export ELECTRON_OZONE_PLATFORM_HINT=auto
 
-# Whenever displaying the prompt, write the previous line to disk.
-export PROMPT_COMMAND="history -a"
-
-# Load rvm if it exists in the $HOME dir.
-[[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm"
-
-# Load rvm if it exists in /usr/local.
-[[ -s "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"
-
-# Autocomplete for kubernetes
-source <(kubectl completion bash)
-export KUBE_EDITOR=nano
-
-# Autocomplete for the workon command
-complete -W "$(workon --options-list)" workon
-
-# Android Studio stuff
-export ANDROID_HOME=~/.local/android-sdk
-export PATH=~/.local/android-sdk/platform-tools:~/.local/android-sdk/emulator:~/.local/android-sdk/tools:~/.local/android-sdk/tools/bin:$PATH
+# Update the WAYLAND_DISPLAY variable to point to the correct
+# path. Only do this if WAYLAND_DISPLAY doesn't already start
+# with ${XDG_RUNTIME_DIR}.
+if [[ "$WAYLAND_DISPLAY" != "${XDG_RUNTIME_DIR}"* ]]; then
+    export WAYLAND_DISPLAY="${XDG_RUNTIME_DIR:-"/run/user/$(id -u)"}/${WAYLAND_DISPLAY}"
+fi
+# This is a workaround that will hopefully be unnecessary in the
+# future. See https://github.com/bitwarden/clients/issues/12119#issuecomment-2753392096

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+sudo modprobe -r hid-multitouch && sudo modprobe hid-multitouch
+
+# Source: https://askubuntu.com/questions/1357082/2-finger-scrolling-in-not-working-on-ubuntu-20-04-2-lts
+
